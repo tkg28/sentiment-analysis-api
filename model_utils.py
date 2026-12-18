@@ -1,6 +1,7 @@
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 import torch
 import os
+from config import MAX_LENGTH
 from preprocessing import preprocess_text, is_short_and_neutral
 
 def load_model():
@@ -27,7 +28,7 @@ def predict_sentiment(text, model, tokenizer, device):
 
     text = preprocess_text(text)
 
-    inputs = tokenizer(text, return_tensors="pt", truncation=True, padding=True)
+    inputs = tokenizer(text, return_tensors="pt", truncation=True, padding=True, max_length=MAX_LENGTH)
     inputs = {k: v.to(device) for k, v in inputs.items()}
 
     with torch.no_grad():

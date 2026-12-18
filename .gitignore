@@ -1,0 +1,5 @@
+# 学習済みモデル（約 440MB。README の「モデルの用意」を参照）
+model/
+
+__pycache__/
+.venv/
