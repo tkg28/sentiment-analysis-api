@@ -1,20 +1,15 @@
 import re
 
-def preprocess_text(text):
-    text = re.sub(r'([!！]+)', '!!!', text)
-    text = re.sub(r'([?？]+)', '???', text)
-    return text
 
+def is_blank_or_number(text):
+    """感情を読み取る中身がない回答（空、1文字、数字だけ）なら True を返す。
 
-def is_short_and_neutral(text):
+    「5」のような数字だけの回答は、何点満点かが分からないので良し悪しを決められない。
+    これはモデルに通さず、ニュートラルとして扱う。
+    """
     text = text.strip()
 
-    if not text or len(text) < 2:
+    if len(text) < 2:
         return True
 
-    if len(text) > 5:
-        return False
-
-    strong_words = ["最高", "最悪", "好き", "嫌い"]
-
-    return not any(word in text for word in strong_words)
+    return re.fullmatch(r"\d+", text) is not None
